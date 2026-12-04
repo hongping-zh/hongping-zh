@@ -51,6 +51,7 @@ This finding challenges the default assumption that "quantize everything = green
 
 | Achievement | Details |
 |-------------|---------|
+| **🌱 Green Software Foundation** | EcoCompute MLCube listed in the GSF **awesome-green-software** curated list (AI – Energy) — [merged entry](https://github.com/Green-Software-Foundation/awesome-green-software/blob/25fe0b0d280bb68a557ad8cbba58b161b85cdf72/readme.md#L54) (Dec 2026) |
 | **🤗 HuggingFace Optimum** | Quantization energy findings cited in the official documentation ([optimum PR #2410](https://github.com/huggingface/optimum/pull/2410)) |
 | **🏛️ MLCommons** | Invited discussion on quantization energy metrics for MLPerf Inference ([inference #2558](https://github.com/mlcommons/inference/issues/2558)) |
 | **🔥 torchao maintainers** | Independently confirmed the RTX 5090 FP8 energy anomaly we reported; we later reproduced it on **stable torchao 0.18**, with both FP8 code paths characterized (weight-only penalty rises with size, dynamic-activation falls) ([ao #4094](https://github.com/pytorch/ao/issues/4094)) |
@@ -62,8 +63,8 @@ This finding challenges the default assumption that "quantize everything = green
 
 ## 🙏 Acknowledgments
 
-- **@gkgoing** — first independent replication (2026-08): TinyLlama-1.1B in NF4 on an RTX 3050 Ti Laptop. The perplexity matched our RTX 4090 measurement to four decimals; the energy number did not — and that contrast is the reason this project exists. [Submission →](https://github.com/hongping-zh/ecocompute-mlcube/issues/15)
-- **@OliverYanghoo** — second independent replicator (2026-11): three NF4 runs on a Tesla V100S-PCIE-32GB (TinyLlama-1.1B −1.7%, Qwen2.5-3B −7.9%, Qwen2.5-7B −3.6%) — the project's first Volta-architecture data and the first whole architecture class filled by one contributor. All three sizes save energy, consistent with the bandwidth-starvation hypothesis. Disclosed deviation: torch 2.6.0+cu124 (the pinned CUDA-13 stack ships no sm70 kernel for Volta), plus a real bug report (`--gpu_arch auto` misses "V100S"). [#42](https://github.com/hongping-zh/ecocompute-mlcube/issues/42) [#43](https://github.com/hongping-zh/ecocompute-mlcube/issues/43) [#44](https://github.com/hongping-zh/ecocompute-mlcube/issues/44)
+- **@gkgoing** — first community run (external observation, 2026-08): TinyLlama-1.1B in NF4 on an RTX 3050 Ti Laptop. The perplexity matched our RTX 4090 measurement to four decimals; the energy number did not — and that contrast is the reason this project exists. [Submission →](https://github.com/hongping-zh/ecocompute-mlcube/issues/15)
+- **@OliverYanghoo** — second community contributor (external observations ×3, 2026-11): three NF4 runs on a Tesla V100S-PCIE-32GB (TinyLlama-1.1B −1.7%, Qwen2.5-3B −7.9%, Qwen2.5-7B −3.6%) — the project's first Volta-architecture data and the first whole architecture class filled by one contributor. All three sizes save energy, consistent with the bandwidth-starvation hypothesis. Disclosed deviation: torch 2.6.0+cu124 (the pinned CUDA-13 stack ships no sm70 kernel for Volta), plus a real bug report (`--gpu_arch auto` misses "V100S"). [#42](https://github.com/hongping-zh/ecocompute-mlcube/issues/42) [#43](https://github.com/hongping-zh/ecocompute-mlcube/issues/43) [#44](https://github.com/hongping-zh/ecocompute-mlcube/issues/44)
 - **@amarjithkumar2007-wq** — AMD GPU (ROCm) detection and fallback (PR #20); context_length applied in measurement path (PR #22); mock-tested ROCm power/temperature telemetry sampler (PR #31) — now co-author on the container's software record and the cold–steady dataset.
 - **@yesheng-oss** — backend contribution guide (PR #21): documents how to add llama.cpp, vLLM, or TensorRT-LLM as inference engines.
 
